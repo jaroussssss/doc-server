@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nonchalance — Conseil Stratégique v1.1 — CONFIDENTIEL</title>
+<style>
+  body{margin:0;padding:0;background:#0a0a0a;color:#f0ede8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 32px}
+  .stamp{display:inline-block;border:1px solid #b8960c;color:#b8960c;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;margin-bottom:32px}
+  h1{font-size:22px;font-weight:400;letter-spacing:-.02em;color:#f0ede8;margin:0 0 4px}
+  .meta{color:#666;font-size:12px;margin-bottom:48px}
+  .section{border-top:1px solid #1e1e1e;padding:28px 0}
+  .section-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8960c;margin:0 0 20px}
+  .row{display:flex;gap:8px;margin-bottom:8px;align-items:baseline}
+  .label{color:#555;font-size:12px;min-width:180px;flex-shrink:0}
+  .val{color:#f0ede8}
+  .block{background:#111;border-left:2px solid #b8960c;padding:12px 16px;margin:12px 0;font-size:13px;color:#ccc}
+  .tag{display:inline-block;background:#1a1a1a;border:1px solid #2a2a2a;color:#999;font-size:11px;padding:2px 8px;border-radius:2px;margin:2px 2px 2px 0}
+  .flag{color:#c0392b;font-size:12px}
+  .green{color:#3d7a5e}
+  .gold{color:#ddc878}
+  hr{border:none;border-top:1px solid #1a1a1a;margin:0}
+  ul{margin:8px 0;padding-left:18px;color:#ccc}
+  ul li{margin-bottom:4px;font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .kpi{background:#111;padding:12px 14px}
+  .kpi-name{font-size:11px;color:#666;letter-spacing:.08em;text-transform:uppercase}
+  .kpi-val{font-size:16px;color:#ddc878;font-weight:600;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="stamp">Confidentiel — Usage interne</div>
+  <h1>Nonchalance Works — Conseil Stratégique</h1>
+  <div class="meta">v1.1.0 &nbsp;·&nbsp; 19 mai 2026 &nbsp;·&nbsp; 5 agents Opus</div>
+
+  <div class="section">
+    <div class="section-title">Architecture SaaS & Stripe</div>
+
+    <div class="row"><span class="label">Stripe recommandé</span><span class="val">Express — <span style="color:#666">pas Standard (fuite marché), pas Custom (3 mois de dev)</span></span></div>
+    <div class="row"><span class="label">Pattern paiement</span><span class="val">separate_charges_and_transfers — escrow naturel</span></div>
+    <div class="row"><span class="label">Charge billing</span><span class="val gold">12 jours dev · geler les features pendant</span></div>
+
+    <div style="margin-top:16px">
+      <div style="font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Build order</div>
+      <ul>
+        <li>Subscription Engine — webhooks <code style="color:#ddc878">customer.subscription.*</code></li>
+        <li>Trial Gate 14j — middleware <code style="color:#ddc878">requireActiveSubscription</code></li>
+        <li>Entitlements/Quotas — table <code style="color:#ddc878">plan_limits</code> + 402 Upgrade</li>
+        <li>Stripe Connect Express créateurs — KYC + <code style="color:#ddc878">payouts_enabled</code></li>
+        <li>Dunning + churn signals — Resend séquences J-3/J+1</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:12px;font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Risques pré-beta</div>
+    <div class="block"><span class="flag">▲</span> Pas de feature flags → impossible désactiver en prod sans redéploiement</div>
+    <div class="block"><span class="flag">▲</span> Webhooks non-idempotents → table <code style="color:#ddc878">processed_webhook_events(event_id UNIQUE)</code> obligatoire</div>
+    <div class="block"><span class="flag">▲</span> Yousign + Stripe découplés → saga pattern avec <code style="color:#ddc878">mission_workflow_state</code></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Creator Economy</div>
+
+    <div class="row"><span class="label">Modèle recommandé</span><span class="val">Hybride 3 tiers</span></div>
+    <div class="row"><span class="label">Free</span><span class="val">Teaser public · acquisition SEO</span></div>
+    <div class="row"><span class="label">Premium Studio</span><span class="val gold">79€/mois · DA + 5 sièges</span></div>
+    <div class="row"><span class="label">Pay-per-asset</span><span class="val">15–150€ · making-of, presets, LUTs</span></div>
+    <div class="row"><span class="label">Commission</span><span class="val">20% abonnements · 15% missions</span></div>
+
+    <div style="margin-top:16px">
+      <div style="font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">MVP features — ordre impact/effort</div>
+      <ul>
+        <li><span class="gold">9/4</span> · Watermark dynamique + DRM léger</li>
+        <li><span class="gold">9/3</span> · Behind-the-scenes premium packs</li>
+        <li><span class="gold">8/5</span> · Studio Pass multi-créateurs 149€/mois (LTV ×3)</li>
+        <li><span class="gold">8/4</span> · Preset/LUT/Template marketplace (marge 100%)</li>
+        <li><span class="gold">7/2</span> · Mood-letter mensuelle 9€</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:12px;font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Risques légaux FR</div>
+    <ul>
+      <li>Revenus récurrents = BNC · alerte dashboard à 60k€</li>
+      <li>Mandat de facturation Article 289 CGI pour TVA collectée</li>
+      <li>CGU séparées Marques/Créateurs · licence non-exclusive par défaut</li>
+      <li>Ne jamais imposer exclusivité créateur → requalification URSSAF</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Roadmap</div>
+
+    <div class="row"><span class="label">North Star Metric</span><span class="val gold">GMV mensuel / créateur actif · cible 1 500€</span></div>
+
+    <div style="margin-top:16px">
+      <div style="font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">5 sprints × 3 semaines</div>
+      <ul>
+        <li><b>S1</b> · Auth JWT · profils réels · onboarding split</li>
+        <li><b>S2</b> · Wizard connecté API · matching v0 rule-based · notifs push</li>
+        <li><b>S3</b> · Stripe Connect + escrow + Yousign · 5 missions payées</li>
+        <li><b>S4</b> · Messagerie temps réel · reviews · analytics marque</li>
+        <li><b>S5</b> · Filtres · profil public SEO · admin modération</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:8px">
+      <div class="block"><span class="flag">▲ Bus factor = 1</span> · Arthur seul sur 15 features critiques. Mitigation : freelance backend Stripe+Yousign 8–12k€ ou couper SHOULD.</div>
+      <div class="block"><span class="flag">▲ Commission non testée</span> · A/B sprint 3 sur 10% / 15% / 20% avant d'arbitrer en sept.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Analytics & Growth</div>
+
+    <div class="row"><span class="label">Stack retenu</span><span class="val">PostHog EU · gratuit 1M events/mois · RGPD natif</span></div>
+    <div class="row"><span class="label">Acquisition</span><span class="val">Cold outreach LinkedIn · 200 DNVB parisiennes · 5 démos/semaine</span></div>
+    <div class="row"><span class="label">Content/SEO</span><span class="val" style="color:#555">Pas avant 6 mois</span></div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="kpi"><div class="kpi-name">MRR net</div><div class="kpi-val">+5k€/mois</div></div>
+      <div class="kpi"><div class="kpi-name">Démos → marque active</div><div class="kpi-val">&gt;25%</div></div>
+      <div class="kpi"><div class="kpi-name">Missions / marque / mois</div><div class="kpi-val">&gt;2</div></div>
+      <div class="kpi"><div class="kpi-name">GMV marketplace</div><div class="kpi-val">&gt;100k€/mois</div></div>
+      <div class="kpi"><div class="kpi-name">NPS marques</div><div class="kpi-val">&gt;40</div></div>
+      <div class="kpi"><div class="kpi-name">NPS créateurs</div><div class="kpi-val">&gt;50</div></div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="row"><span class="label">A/B test jour 1</span><span class="val">Affichage transparent commission (A: "tout inclus" vs B: "+ 15% par mission") · décision à 50 signups</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Plan 90 jours</div>
+
+    <div class="block" style="border-color:#3d7a5e"><b style="color:#3d7a5e">Pari A</b> · 50 créatifs triés à la main. La rareté = pricing power.</div>
+    <div class="block" style="border-color:#3d7a5e"><b style="color:#3d7a5e">Pari B</b> · Branding + dossier presse avant tout backend.</div>
+    <div class="block" style="border-color:#3d7a5e"><b style="color:#3d7a5e">Pari C</b> · 5 LOI signées + acompte avant d'ouvrir VS Code.</div>
+
+    <div style="margin-top:20px">
+      <div style="font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Positioning</div>
+      <div class="block" style="font-style:italic;color:#f0ede8">"L'agence de création que vous auriez voulu avoir en interne — sans le headcount, sans les briefs au kilo."</div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div style="font-size:11px;color:#555;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Red flags pivot</div>
+      <ul>
+        <li>Oct 2026 &lt; 3 marques payantes → pivoter agence-à-la-demande</li>
+        <li>CAC &gt; 2000€ → douleur marché surestimée</li>
+        <li>Churn créateurs &gt; 30% → promesse stabilité revenue cassée</li>
+        <li>Louis part → signature esthétique disparaît = tout s'effondre</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="row"><span class="label">Ressource manquante</span><span class="val gold">Head of Supply / Talent Curator · mi-temps equity · 30 jours max</span></div>
+      <div style="font-size:12px;color:#555;margin-top:4px;padding-left:188px">Ex-presse mode / production photo / agence créative · connaît 200 créatifs parisiens personnellement</div>
+    </div>
+  </div>
+
+  <div class="section" style="border-bottom:1px solid #1e1e1e;padding-bottom:32px">
+    <div class="section-title">Base de données — Spec Prisma</div>
+    <div class="row"><span class="label">Fichiers</span><span class="val"><code style="color:#ddc878">packages/database/prisma/</code></span></div>
+    <div class="row"><span class="label">schema.core</span><span class="val">18 models · Users, Auth, Brand, Creator, Portfolio, Taxonomy</span></div>
+    <div class="row"><span class="label">schema.missions</span><span class="val">12 models · Mission, Applications, Deliverables, Contract, Payment, Payout, Webhooks, Dispute</span></div>
+    <div class="row"><span class="label">schema.saas</span><span class="val">12 models · Plans, Subscriptions, Invoices, Creator Economy, Analytics, Churn</span></div>
+    <div class="row"><span class="label">Total</span><span class="val gold">42 models · Prisma 5.x multi-file · prismaSchemaFolder</span></div>
+  </div>
+
+  <div style="padding:24px 0;font-size:11px;color:#333;letter-spacing:.05em">
+    NONCHALANCE WORKS · CONFIDENTIEL · NE PAS DIFFUSER
+  </div>
+
+</div>
+</body>
+</html>

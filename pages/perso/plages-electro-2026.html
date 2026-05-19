@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plages Electro 2026 — Le guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0b;
+    --bg2: #131310;
+    --text: #e8e3d8;
+    --muted: #5a5750;
+    --accent: #e07d3c;
+    --accent2: #6eb5c0;
+    --border: #1e1d1a;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 64px 48px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 30%, rgba(224, 125, 60, .08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(110, 181, 192, .06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -.02em;
+    color: var(--text);
+    max-width: 800px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-intro {
+    max-width: 560px;
+    color: #8a8680;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  /* LAYOUT */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  @media (max-width: 680px) { .wrap { padding: 0 24px; } .hero { padding: 48px 24px; } }
+
+  /* SECTION INTRO */
+  .section-lead {
+    padding: 80px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-lead p {
+    max-width: 640px;
+    font-size: 17px;
+    color: #9a9690;
+    line-height: 1.8;
+  }
+  .section-lead p strong { color: var(--text); font-weight: 500; }
+
+  /* EVENTS GRID */
+  .events { padding: 64px 0; }
+
+  .event-group-label {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .event-group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .event-card {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 2px;
+    transition: border-color .2s;
+  }
+  .event-card:hover { border-color: #2a2925; }
+
+  .event-card.featured {
+    grid-template-columns: 1fr;
+    background: var(--bg2);
+  }
+  .event-card.featured .event-body { padding: 40px 40px 36px; }
+  .event-card.featured .event-title { font-size: 28px; }
+
+  .event-body {
+    padding: 28px 32px;
+    border-right: 1px solid var(--border);
+  }
+  .event-card.featured .event-body { border-right: none; }
+
+  .event-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .event-tag.blue { color: var(--accent2); }
+  .event-tag::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .event-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .event-location {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: .03em;
+  }
+
+  .event-desc {
+    font-size: 13.5px;
+    color: #7a776f;
+    line-height: 1.75;
+    max-width: 520px;
+  }
+
+  .event-desc strong { color: #aaa9a3; font-weight: 500; }
+
+  .event-meta {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .meta-item { margin-bottom: 20px; }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .meta-val { font-size: 13px; color: var(--text); font-weight: 400; }
+
+  .verdict {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+    margin-top: 4px;
+  }
+  .verdict.blue { border-color: var(--accent2); color: var(--accent2); }
+
+  /* PICKS SECTION */
+  .picks {
+    padding: 64px 0;
+    border-top: 1px solid var(--border);
+  }
+  .picks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+  @media (max-width: 780px) { .picks-grid { grid-template-columns: 1fr; } .event-card { grid-template-columns: 1fr; } .event-meta { border-top: 1px solid var(--border); } .event-body { border-right: none; } }
+
+  .pick-card {
+    background: var(--bg2);
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+  }
+  .pick-number {
+    font-family: var(--serif);
+    font-size: 40px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .pick-title { font-family: var(--serif); font-size: 18px; color: var(--text); margin-bottom: 6px; }
+  .pick-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .pick-text { font-size: 13px; color: #6a6760; line-height: 1.7; }
+
+  /* TIPS */
+  .tips {
+    padding: 64px 0;
+    border-top: 1px solid var(--border);
+  }
+  .tips-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .tip-row {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .tip-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 28px;
+  }
+  .tip-text { font-size: 14px; color: #888480; line-height: 1.7; }
+  .tip-text strong { color: var(--text); font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Sélection 2026</div>
+  <h1>Les <em>plages</em> où<br>danser cet été</h1>
+  <p class="hero-intro">
+    Pas une liste exhaustive. Un vrai guide — les festivals qui valent le déplacement, ceux qu'on ferait deux fois, et ceux où tu vas rentrer avec une histoire à raconter.
+  </p>
+  <div class="hero-scroll">Scroll</div>
+</div>
+
+<div class="wrap">
+
+  <div class="section-lead">
+    <p>
+      L'été 2026 s'annonce chargé. Entre la <strong>côte française</strong>, la <strong>Croatie</strong> et l'incontournable <strong>Barcelone</strong>, les options ne manquent pas — mais les bonnes, si. On a filtré pour toi ce qui tourne vraiment, avec les lineups qui méritent de poser des congés.
+    </p>
+  </div>
+
+  <div class="events">
+
+    <div class="event-group-label">France</div>
+
+    <!-- FEATURED -->
+    <div class="event-card featured">
+      <div class="event-body">
+        <div class="event-tag">Incontournable</div>
+        <div class="event-title">Plages Électroniques</div>
+        <div class="event-location">Cannes, Croisette — Août 2026</div>
+        <div class="event-desc">
+          Le seul festival où tu danses les pieds dans le sable avec une vue sur les yachts. Trois jours sur la plage du Palais des Festivals, en plein Cannes. Gratuit le vendredi soir, payant le week-end. La programmation penche <strong>techno / house progressive</strong> avec quelques incursions drum & bass en fin de nuit. Le décor fait 80% du trip — mais le son est vraiment là. <strong>À faire au moins une fois dans sa vie.</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-body">
+        <div class="event-tag">Urbain & côtier</div>
+        <div class="event-title">Marsatac</div>
+        <div class="event-location">Marseille, Parc Chanot — Juin 2026</div>
+        <div class="event-desc">
+          Festival de Marseille par excellence. Pas une plage à proprement parler, mais la ville entière est le décor. <strong>Electro, hip-hop, indie</strong> — le mélange fonctionne. Après, la calanque est à 20 minutes.
+        </div>
+      </div>
+      <div class="event-meta">
+        <div>
+          <div class="meta-item">
+            <div class="meta-label">Ambiance</div>
+            <div class="meta-val">Mélangée, chaleureuse</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Style musical</div>
+            <div class="meta-val">Electro / Hip-hop</div>
+          </div>
+        </div>
+        <span class="verdict">Classique</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-body">
+        <div class="event-tag blue">Niche</div>
+        <div class="event-title">Magnetic Festival</div>
+        <div class="event-location">Région Marseille — Juillet 2026</div>
+        <div class="event-desc">
+          Plus confidentiel, plus radical. Techno sombre, lieu atypique (ancienne friche ou site industriel selon l'édition), public qui sait pourquoi il est là. <strong>Pour ceux qui veulent de la profondeur</strong> plutôt que du spectacle.
+        </div>
+      </div>
+      <div class="event-meta">
+        <div>
+          <div class="meta-item">
+            <div class="meta-label">Ambiance</div>
+            <div class="meta-val">Sombre, concentrée</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Style musical</div>
+            <div class="meta-val">Techno / Industrial</div>
+          </div>
+        </div>
+        <span class="verdict blue">Coup de cœur</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px;">
+      <div class="event-group-label">Europe — Incontournables</div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-body">
+        <div class="event-tag">Référence absolue</div>
+        <div class="event-title">Sónar</div>
+        <div class="event-location">Barcelone — Juin 2026</div>
+        <div class="event-desc">
+          La programmation la plus sérieuse d'Europe pour l'électronique expérimentale. <strong>Jour</strong> (conférences, installations, sets acoustiques) + <strong>nuit</strong> (clubs géants, headliners, underground). Barcelone en juin, il fait 28°C et la plage est à 10 minutes des salles. Le combo parfait.
+        </div>
+      </div>
+      <div class="event-meta">
+        <div>
+          <div class="meta-item">
+            <div class="meta-label">Durée</div>
+            <div class="meta-val">3 jours / nuits</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Style musical</div>
+            <div class="meta-val">Tout le spectre électro</div>
+          </div>
+        </div>
+        <span class="verdict">Légendaire</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-body">
+        <div class="event-tag blue">Expérience totale</div>
+        <div class="event-title">Defected Croatia</div>
+        <div class="event-location">Tisno, Dalmatie — Juillet 2026</div>
+        <div class="event-desc">
+          Cinq jours sur la côte dalmate. Les stages sont littéralement sur la mer — certains dansent dans l'eau. Programmation <strong>house / deep house</strong>, public international, nuits qui finissent sur un boat party. C'est cher, c'est loin — et ça vaut chaque centime.
+        </div>
+      </div>
+      <div class="event-meta">
+        <div>
+          <div class="meta-item">
+            <div class="meta-label">Durée</div>
+            <div class="meta-val">5 jours</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Style musical</div>
+            <div class="meta-val">House / Deep House</div>
+          </div>
+        </div>
+        <span class="verdict blue">Top tier</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-body">
+        <div class="event-tag">Monstre</div>
+        <div class="event-title">Tomorrowland</div>
+        <div class="event-location">Boom, Belgique — Juillet 2026</div>
+        <div class="event-desc">
+          Inutile de le présenter. Pas une plage mais un monde à part entière — forêt, lacs, 20 scènes. <strong>Si tu n'y es jamais allé, tu dois y aller une fois.</strong> Si tu y es déjà allé, tu sais. Le mythe est mérité.
+        </div>
+      </div>
+      <div class="event-meta">
+        <div>
+          <div class="meta-item">
+            <div class="meta-label">Éditions</div>
+            <div class="meta-val">2 week-ends</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Style musical</div>
+            <div class="meta-val">EDM / Techno / House</div>
+          </div>
+        </div>
+        <span class="verdict">Bucket list</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-body">
+        <div class="event-tag blue">Mer & musique</div>
+        <div class="event-title">Hideout Festival</div>
+        <div class="event-location">Zrće Beach, Croatie — Juin 2026</div>
+        <div class="event-desc">
+          La plage de Zrće sur l'île de Pag est connue pour ses clubs à ciel ouvert. Hideout en est la version festival — <strong>drum & bass, house, techno</strong>, soleil croate et eaux turquoise. Une semaine entière si tu veux. Le rapport plage/musique est imbattable.
+        </div>
+      </div>
+      <div class="event-meta">
+        <div>
+          <div class="meta-item">
+            <div class="meta-label">Format</div>
+            <div class="meta-val">Semaine entière</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Style musical</div>
+            <div class="meta-val">D&B / House / Techno</div>
+          </div>
+        </div>
+        <span class="verdict blue">Coup de cœur</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PICKS SECTION -->
+  <div class="picks">
+    <div class="event-group-label">Selon ton profil</div>
+    <div class="picks-grid">
+      <div class="pick-card">
+        <div class="pick-number">01</div>
+        <div class="pick-title">Tu veux la plage avant tout</div>
+        <div class="pick-sub">Soleil + mer + sons</div>
+        <div class="pick-text">Defected Croatia ou Hideout. Tisno et Zrće ont la mer comme scénographie naturelle. Rentre bronzé et les oreilles qui sifflent.</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-number">02</div>
+        <div class="pick-title">Tu veux rester en France</div>
+        <div class="pick-sub">Sans prise de tête logistique</div>
+        <div class="pick-text">Plages Électroniques à Cannes. Trois heures de train depuis Paris, gratuit le vendredi soir. Facile à faire en week-end express.</div>
+      </div>
+      <div class="pick-card">
+        <div class="pick-number">03</div>
+        <div class="pick-title">Tu veux du niveau musical</div>
+        <div class="pick-sub">La qualité avant le cadre</div>
+        <div class="pick-text">Sónar Barcelone, sans hésiter. Programmation la plus exigeante d'Europe. Et tu peux combiner avec quelques jours de vacances.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <div class="tips-title">Avant de réserver</div>
+    <div class="tip-row">
+      <div class="tip-num">01</div>
+      <div class="tip-text"><strong>Les billets Tomorrowland partent en quelques minutes.</strong> Inscris-toi à la newsletter maintenant et active les alertes. Si tu rates la prévente, les revendeurs officiels existent.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-num">02</div>
+      <div class="tip-text"><strong>Pour la Croatie, l'hébergement est aussi important que le billet.</strong> Certains campings ou appartements sont à 2 minutes des stages — d'autres à 45 minutes en navette. Vérifie la carte avant de booker.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-num">03</div>
+      <div class="tip-text"><strong>Plages Électroniques Cannes est gratuit vendredi soir.</strong> Arrive avant 21h pour avoir une bonne place sur la plage. Le samedi et dimanche sont payants mais les tarifs restent raisonnables.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-num">04</div>
+      <div class="tip-text"><strong>Sónar Day vs Sónar Night — c'est presque deux festivals différents.</strong> Le jour est ambient, expérimental, éducatif. La nuit est hard, long et dense. Le pass combiné vaut le coup si tu as l'énergie.</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-num">05</div>
+      <div class="tip-text"><strong>En groupe, Defected Croatia devient autre chose.</strong> À plusieurs, les boat parties, les dinners et les nuits non-stop prennent une autre dimension. Plan ça à 8-10, tu t'en souviendras.</div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Plages Electro 2026 — Sélection perso</span>
+    <span>À partager librement</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide Installation — Claude Code × Ruflo</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0a;--bg2:#111;--text:#f0ede8;--muted:#666;--border:#1e1e1e;
+    --gold:#c9a432;--gold-bg:rgba(201,164,50,.08);--gold-border:rgba(201,164,50,.2);
+    --green:#3d7a5e;--red:#c0392b;
+    --mono:'JetBrains Mono','Fira Code','SF Mono',Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',system-ui,sans-serif;
+    --serif:'DM Serif Display',Georgia,serif;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14.5px;line-height:1.7;-webkit-font-smoothing:antialiased;padding:0 0 80px}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 32px}
+  @media(max-width:600px){.wrap{padding:32px 20px}}
+
+  h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+  h2{font-size:17px;font-weight:600;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--border)}
+  h3{font-size:14px;font-weight:600;color:var(--text);margin:24px 0 8px}
+  p{color:#9a9790;margin-bottom:12px}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .badge{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-left:8px;vertical-align:middle}
+  .badge.ok{background:rgba(61,122,94,.2);color:#5dba8e;border:1px solid rgba(61,122,94,.3)}
+  .badge.req{background:rgba(201,164,50,.15);color:var(--gold);border:1px solid var(--gold-border)}
+
+  .cmd-block{background:#0f0f0f;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:4px;padding:14px 18px;margin:12px 0;font-family:var(--mono);font-size:13px;color:var(--gold);position:relative;overflow-x:auto;white-space:pre}
+  .cmd-block .prompt{color:var(--muted);user-select:none}
+
+  .step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border)}
+  .step-num{width:28px;height:28px;border-radius:50%;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gold);flex-shrink:0;margin-top:2px}
+  .step-body{flex:1}
+  .step-body strong{display:block;font-size:15px;margin-bottom:6px}
+  .step-body p{margin-bottom:8px;font-size:14px}
+
+  .alert{border-radius:4px;padding:12px 16px;margin:16px 0;font-size:13.5px;display:flex;gap:10px}
+  .alert.warn{background:rgba(201,164,50,.08);border:1px solid rgba(201,164,50,.2);color:#d4a820}
+  .alert.info{background:rgba(61,122,94,.08);border:1px solid rgba(61,122,94,.2);color:#5dba8e}
+  .alert.err{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.2);color:#e05a47}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+  th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--border)}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);color:#aaa}
+  td:first-child{color:var(--text);font-family:var(--mono);font-size:12px}
+  tr:last-child td{border-bottom:none}
+
+  .toc{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:20px 24px;margin-bottom:40px}
+  .toc-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .toc ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+  .toc li a{font-size:13.5px;color:#888}
+  .toc li a:hover{color:var(--text)}
+  .toc li a::before{content:'→  ';color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p style="color:var(--muted);font-size:12px;margin-bottom:16px;letter-spacing:.08em;text-transform:uppercase">Guide d'installation</p>
+  <h1>Claude Code × Ruflo <span class="badge req">Mai 2026</span></h1>
+  <p style="margin-top:8px;font-size:15px;color:#777">Setup complet en 3 minutes sur Mac ou Linux.</p>
+
+  <div class="toc" style="margin-top:32px">
+    <div class="toc-title">Sommaire</div>
+    <ul>
+      <li><a href="#prerequis">Prérequis</a></li>
+      <li><a href="#install-auto">Installation automatique (recommandée)</a></li>
+      <li><a href="#install-manuel">Installation manuelle</a></li>
+      <li><a href="#premier-demarrage">Premier démarrage</a></li>
+      <li><a href="#problemes">Problèmes connus</a></li>
+    </ul>
+  </div>
+
+  <!-- PRÉREQUIS -->
+  <h2 id="prerequis">Prérequis</h2>
+
+  <table>
+    <tr><th>Outil</th><th>Version min.</th><th>Vérifier</th></tr>
+    <tr><td>macOS</td><td>12 Monterey+</td><td>Menu Apple → À propos</td></tr>
+    <tr><td>node</td><td>18 LTS</td><td><code style="font-family:var(--mono);color:var(--gold)">node --version</code></td></tr>
+    <tr><td>npm</td><td>9+</td><td><code style="font-family:var(--mono);color:var(--gold)">npm --version</code></td></tr>
+    <tr><td>curl</td><td>pré-installé Mac</td><td><code style="font-family:var(--mono);color:var(--gold)">curl --version</code></td></tr>
+    <tr><td>unzip</td><td>pré-installé Mac</td><td><code style="font-family:var(--mono);color:var(--gold)">unzip -v</code></td></tr>
+  </table>
+
+  <div class="alert info">
+    <span>✓</span>
+    <span>Sur Mac, <code style="font-family:var(--mono)">curl</code> et <code style="font-family:var(--mono)">unzip</code> sont pré-installés. Tu n'as rien à faire pour eux.</span>
+  </div>
+
+  <!-- INSTALL AUTO -->
+  <h2 id="install-auto">Installation automatique <span class="badge ok">Recommandé</span></h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>Ouvre Terminal</strong>
+      <p>Appuie sur <kbd style="background:#1e1e1e;border:1px solid #333;padding:2px 6px;border-radius:3px;font-family:var(--mono);font-size:12px">⌘ Cmd</kbd> + <kbd style="background:#1e1e1e;border:1px solid #333;padding:2px 6px;border-radius:3px;font-family:var(--mono);font-size:12px">Espace</kbd>, tape "Terminal", Entrée.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>Lance la commande</strong>
+      <p>Copie-colle cette ligne dans le terminal, puis Entrée :</p>
+      <div class="cmd-block"><span class="prompt">~ % </span>curl -fsSL https://install.nonchalance.works/setup.sh | bash</div>
+      <p style="margin-top:8px">Le script s'occupe de tout : Node.js, Claude Code, la maquette, les dépendances.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Suis les instructions à l'écran</strong>
+      <p>Le script peut demander ton mot de passe Mac (pour Homebrew). C'est normal. Environ 3 minutes.</p>
+    </div>
+  </div>
+
+  <!-- INSTALL MANUELLE -->
+  <h2 id="install-manuel">Installation manuelle</h2>
+  <p>Si le script échoue, voici les étapes une par une.</p>
+
+  <h3>1. Installer Node.js 20</h3>
+  <div class="cmd-block"><span class="prompt">~ % </span>brew install node@20
+<span class="prompt">~ % </span>brew link --overwrite node@20</div>
+
+  <div class="alert warn">
+    <span>!</span>
+    <span>Si Homebrew n'est pas installé : <code style="font-family:var(--mono)">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></span>
+  </div>
+
+  <h3>2. Installer Claude Code</h3>
+  <div class="cmd-block"><span class="prompt">~ % </span>npm install -g @anthropic-ai/claude-code</div>
+
+  <h3>3. Télécharger et extraire la maquette</h3>
+  <div class="cmd-block"><span class="prompt">~ % </span>curl -fsSL https://install.nonchalance.works/preview.zip -o /tmp/nc.zip
+<span class="prompt">~ % </span>unzip /tmp/nc.zip -d ~/nonchalance-preview
+<span class="prompt">~ % </span>cd ~/nonchalance-preview && npm install</div>
+
+  <!-- PREMIER DÉMARRAGE -->
+  <h2 id="premier-demarrage">Premier démarrage</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>Lance la maquette</strong>
+      <div class="cmd-block" style="margin-top:8px"><span class="prompt">~ % </span>cd ~/nonchalance-preview && npm run dev</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>Ouvre dans le navigateur</strong>
+      <div class="cmd-block" style="margin-top:8px">http://localhost:3001/brand</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Lance Claude Code dans un autre onglet terminal</strong>
+      <div class="cmd-block" style="margin-top:8px"><span class="prompt">~ % </span>cd ~/nonchalance-preview && claude</div>
+      <p style="margin-top:8px">Claude te dira "Arthcounimek !" et te posera quelques questions pour se configurer.</p>
+    </div>
+  </div>
+
+  <!-- PROBLÈMES CONNUS -->
+  <h2 id="problemes">Problèmes connus</h2>
+
+  <h3>❌ "command not found: claude" après installation</h3>
+  <p>npm global n'est pas dans ton PATH. Ajoute cette ligne dans <code style="font-family:var(--mono);color:var(--gold)">~/.zprofile</code> :</p>
+  <div class="cmd-block">export PATH="$(npm root -g | sed 's|/lib/node_modules||')/bin:$PATH"</div>
+  <p>Puis ferme et rouvre le terminal.</p>
+
+  <h3>❌ "permission denied" pendant npm install -g</h3>
+  <div class="cmd-block"><span class="prompt">~ % </span>sudo npm install -g @anthropic-ai/claude-code</div>
+
+  <h3>❌ "unzip: command not found" (Linux)</h3>
+  <div class="cmd-block"><span class="prompt">$ </span>sudo apt install unzip -y     # Debian/Ubuntu
+<span class="prompt">$ </span>sudo yum install unzip -y      # CentOS/RHEL</div>
+
+  <h3>❌ Homebrew demande le mot de passe Mac</h3>
+  <p>C'est normal. Homebrew a besoin des permissions admin pour s'installer. Ton mot de passe Mac ne s'affiche pas pendant la saisie — tape-le normalement et appuie sur Entrée.</p>
+
+  <h3>❌ Le téléchargement échoue (ZIP corrompu)</h3>
+  <p>Teste directement :</p>
+  <div class="cmd-block"><span class="prompt">~ % </span>curl -I https://install.nonchalance.works/preview.zip</div>
+  <p>Si tu vois <code style="font-family:var(--mono);color:var(--gold)">HTTP/2 200</code>, le serveur est OK. Vérifie ta connexion réseau.</p>
+
+  <h3>❌ "port 3001 already in use"</h3>
+  <div class="cmd-block"><span class="prompt">~ % </span>lsof -ti:3001 | xargs kill -9 2>/dev/null; npm run dev</div>
+
+  <div class="alert err" style="margin-top:32px">
+    <span>✗</span>
+    <span>Problème non listé ici ? Envoie le message d'erreur complet à Arthur — il règle ça en 5 minutes.</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,12 +1,58 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
+app.use(express.json({ limit: '10mb' }));
+
 const PORT = process.env.PORT || 3000;
-const DOCS_DIR = path.join(__dirname, 'pages');
+const DOCS_DIR  = path.join(__dirname, 'pages');
+const HOSTED_DIR = path.join(__dirname, 'hosted');   // fichiers éphémères actifs
+const BACKUP_DIR = path.join(__dirname, 'backup');   // archives (inaccessibles publiquement)
+const META_FILE  = path.join(__dirname, 'hosted.json');
 const SITE_TITLE = process.env.SITE_TITLE || 'Docs';
 const SITE_SUBTITLE = process.env.SITE_SUBTITLE || '';
+
+const TTL_ACTIVE = 24 * 60 * 60 * 1000;  // 24h en ms
+const TTL_BACKUP = 7  * 24 * 60 * 60 * 1000; // 7j en ms
+
+// ── Ephemeral store ────────────────────────────────────────────────────────────
+function loadMeta() {
+  try { return JSON.parse(fs.readFileSync(META_FILE, 'utf8')); } catch { return {}; }
+}
+function saveMeta(data) { fs.writeFileSync(META_FILE, JSON.stringify(data, null, 2)); }
+
+function genId() { return crypto.randomBytes(5).toString('hex'); } // 10 chars
+
+function cleanupHosted() {
+  const meta = loadMeta();
+  const now = Date.now();
+  let changed = false;
+  for (const [id, entry] of Object.entries(meta)) {
+    const activeFile = path.join(HOSTED_DIR, id + '.html');
+    if (!entry.archivedAt && now > entry.expiresAt) {
+      // Move to backup
+      if (fs.existsSync(activeFile)) {
+        const dest = path.join(BACKUP_DIR, id + '.html');
+        fs.renameSync(activeFile, dest);
+      }
+      meta[id].archivedAt = now;
+      changed = true;
+    }
+    // Delete backup after 7j
+    if (entry.archivedAt && now > entry.archivedAt + TTL_BACKUP) {
+      const backupFile = path.join(BACKUP_DIR, id + '.html');
+      if (fs.existsSync(backupFile)) fs.unlinkSync(backupFile);
+      delete meta[id];
+      changed = true;
+    }
+  }
+  if (changed) saveMeta(meta);
+}
+
+// Run cleanup every hour
+setInterval(cleanupHosted, 60 * 60 * 1000);
 
 // ── File tree ─────────────────────────────────────────────────────────────────
 function buildTree(dir, base = '') {
@@ -269,7 +315,72 @@ app.get('/raw/*', (req, res) => {
   res.sendFile(absPath);
 });
 
+// ── Ephemeral hosting routes ──────────────────────────────────────────────────
+
+// POST /host — { html: '<html...>', label?: 'mon-doc' }
+// Returns { id, url, expiresAt }
+app.post('/host', (req, res) => {
+  const { html, label } = req.body || {};
+  if (!html || typeof html !== 'string') return res.status(400).json({ error: 'html required' });
+  cleanupHosted();
+  const id = genId();
+  const expiresAt = Date.now() + TTL_ACTIVE;
+  const filePath = path.join(HOSTED_DIR, id + '.html');
+  fs.writeFileSync(filePath, html, 'utf8');
+  const meta = loadMeta();
+  meta[id] = { id, label: label || id, createdAt: Date.now(), expiresAt, archivedAt: null };
+  saveMeta(meta);
+  res.json({ id, url: `/h/${id}`, expiresAt: new Date(expiresAt).toISOString(), label: meta[id].label });
+});
+
+// GET /h/:id — serve active file (public, 24h)
+app.get('/h/:id', (req, res) => {
+  cleanupHosted();
+  const id = req.params.id.replace(/[^a-f0-9]/gi, '');
+  const meta = loadMeta();
+  const entry = meta[id];
+  if (!entry) return res.status(404).send('<h1>404 — Lien expiré ou invalide</h1>');
+  if (entry.archivedAt) return res.status(410).send('<h1>410 — Ce lien a expiré (archivé)</h1><p>Accessible via le serveur uniquement.</p>');
+  if (Date.now() > entry.expiresAt) {
+    cleanupHosted();
+    return res.status(410).send('<h1>410 — Ce lien a expiré</h1>');
+  }
+  const filePath = path.join(HOSTED_DIR, id + '.html');
+  if (!fs.existsSync(filePath)) return res.status(404).end();
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('X-Expires-At', new Date(entry.expiresAt).toISOString());
+  res.sendFile(filePath);
+});
+
+// GET /backup/:id — admin access to archived (not linked anywhere public)
+app.get('/backup/:id', (req, res) => {
+  const id = req.params.id.replace(/[^a-f0-9]/gi, '');
+  const filePath = path.join(BACKUP_DIR, id + '.html');
+  if (!fs.existsSync(filePath)) return res.status(404).send('Not found or purged');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.sendFile(filePath);
+});
+
+// GET /api/hosted — list all entries (active + archived)
+app.get('/api/hosted', (req, res) => {
+  cleanupHosted();
+  const meta = loadMeta();
+  const entries = Object.values(meta).map(e => ({
+    ...e,
+    isActive: !e.archivedAt && Date.now() < e.expiresAt,
+    url: e.archivedAt ? `/backup/${e.id}` : `/h/${e.id}`,
+    ttlMs: e.archivedAt ? null : Math.max(0, e.expiresAt - Date.now()),
+  }));
+  res.json(entries);
+});
+
 // ── Start ─────────────────────────────────────────────────────────────────────
-if (!fs.existsSync(DOCS_DIR)) fs.mkdirSync(DOCS_DIR, { recursive: true });
-app.listen(PORT, () => console.log('DocServer on :%d  pages:%s', PORT, DOCS_DIR));
+for (const dir of [DOCS_DIR, HOSTED_DIR, BACKUP_DIR]) {
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+}
+cleanupHosted();
+app.listen(PORT, () => {
+  console.log('DocServer on :%d  pages:%s', PORT, DOCS_DIR);
+  console.log('Ephemeral hosting: POST /host  |  GET /h/:id  |  GET /api/hosted');
+});
 module.exports = app;
